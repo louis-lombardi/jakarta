@@ -32,13 +32,3 @@ public class PlayerController implements WebMvcConfigurer {
 		registry.addViewController("/results").setViewName("results");
 	}
 }
-
-
-
-
-
-
-
-
-
-
