@@ -1,0 +1,23 @@
+1. Cache de base de données
+
+Tu as une API qui tape souvent la DB pour les mêmes données (profil utilisateur, produits, etc.). La DB devient le bottleneck et les temps de réponse augmentent. Tu mets Redis devant pour stocker les résultats les plus demandés. Résultat : tu réduis drastiquement la latence et la charge sur la DB.
+
+2. Session utilisateur
+
+Dans une app web (login, auth), tu dois stocker l’état de session (user connecté, token, etc.). Si tu le fais en mémoire locale, ça ne scale pas avec plusieurs serveurs. Redis permet de centraliser ces sessions et de les partager entre instances. En plus, tu peux définir une expiration automatique (TTL).
+
+3. Rate limiting (anti-abus)
+
+Tu veux limiter le nombre de requêtes par utilisateur ou IP (ex : 100 requêtes/min). Redis est parfait pour ça grâce à ses compteurs ultra rapides. À chaque requête, tu incrémentes une clé et tu bloques si la limite est dépassée. C’est utilisé partout (APIs publiques, login, paiement).
+
+4. Compteurs temps réel
+
+Tu veux afficher des métriques en live : nombre de vues, likes, clics. Faire ça en base relationnelle est trop lent et coûteux. Redis permet d’incrémenter des compteurs en mémoire instantanément. Tu peux ensuite persister ou agréger ces données plus tard.
+
+5. File d’attente simple (queue légère)
+
+Tu as des tâches simples à exécuter en background (emails, notifications). Kafka est parfois trop lourd pour ça. Redis peut servir de queue avec des listes (push/pop). C’est rapide à mettre en place pour des besoins simples.
+
+6. Stockage temporaire (OTP, tokens, cache court)
+
+Tu dois stocker des données temporaires : codes de validation, reset password, tokens courts. Ces données ont une durée de vie limitée. Redis permet de les stocker avec expiration automatique. Ça évite de polluer ta base principale avec des données jetables.
