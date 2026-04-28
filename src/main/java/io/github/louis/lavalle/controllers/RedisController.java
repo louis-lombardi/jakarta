@@ -8,7 +8,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
 import io.github.louis.lavalle.services.GorillaRepository;
+import io.github.louis.lavalle.services.UserRepository;
+import io.github.louis.lavalle.services.OrderRepository;
 import io.github.louis.lavalle.models.Gorilla;
+import io.github.louis.lavalle.models.User;
+import io.github.louis.lavalle.models.Order;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -17,11 +21,18 @@ import java.util.UUID;
 @RequestMapping("/redis")
 public class RedisController {
     private final GorillaRepository gorillaRepository;
+    private final UserRepository userRepository;
+    private final OrderRepository orderRepository;
+
     private final RedisService redis;
 
-    public RedisController(RedisService redis, GorillaRepository gorillaRepository) {
+    public RedisController(RedisService redis, GorillaRepository gorillaRepository,
+    UserRepository userRepository, OrderRepository orderRepository) {
         this.redis = redis;
         this.gorillaRepository = gorillaRepository;
+        this.userRepository = userRepository;
+        this.orderRepository = orderRepository;
+
     }
 
     //To test Redis
@@ -66,6 +77,16 @@ public class RedisController {
         gorillaRepository.save(new Gorilla("Sagui", "Sagua"));
         gorillaRepository.save(new Gorilla("Oran", "Utan"));
         gorillaRepository.save(new Gorilla("Bulu", "Bolo"));
+        return "ok";
+    }
+
+    @PostMapping("/simulate_orders")
+    public String new_orders(){
+        userRepository.save(new User("1", "Louis", "louis@test.com"));
+        userRepository.save(new User("2", "Alice", "alice@test.com"));
+        orderRepository.save(new Order("101", "1", 100.5));
+        orderRepository.save(new Order("102", "1", 250.0));
+        orderRepository.save(new Order("103", "2", 75.9));
         return "ok";
     }
 

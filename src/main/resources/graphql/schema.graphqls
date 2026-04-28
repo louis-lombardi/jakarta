@@ -1,0 +1,16 @@
+type User {
+    id: ID
+    name: String
+    email: String
+    orders: [Order]
+}
+
+type Order {
+    id: ID
+    total: Float
+}
+
+type Query {
+    user(id: ID): User
+    order(id: ID): Order 
+}
