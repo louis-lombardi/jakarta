@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+option java_package = "io.github.louis.lavalle.grpc.inventory";
+option java_multiple_files = true;
+
+service InventoryService {
+
+  rpc Reserve (ReserveRequest) returns (ReserveResponse);
+
+  rpc Cancel (CancelRequest) returns (CancelResponse);
+}
+
+message ReserveRequest {
+  string productName = 1;
+  int32 quantity = 2;
+}
+
+message ReserveResponse {
+  bool success = 1;
+  double price = 3;
+}
+
+message CancelRequest {
+  string productName = 1;
+  int32 quantity = 2;
+}
+
+message CancelResponse {
+  bool success = 1;
+}

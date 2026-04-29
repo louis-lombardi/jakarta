@@ -82,8 +82,8 @@ public class RedisController {
 
     @PostMapping("/simulate_orders")
     public String new_orders(){
-        userRepository.save(new User("1", "Louis", "louis@test.com"));
-        userRepository.save(new User("2", "Alice", "alice@test.com"));
+        userRepository.save(new User("1", "Louis", "louis@test.com",0.0));
+        userRepository.save(new User("2", "Alice", "alice@test.com",0.0));
         orderRepository.save(new Order("101", "1", 100.5));
         orderRepository.save(new Order("102", "1", 250.0));
         orderRepository.save(new Order("103", "2", 75.9));

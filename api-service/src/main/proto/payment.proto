@@ -1,0 +1,20 @@
+syntax = "proto3";
+package payment;
+
+option java_package = "io.github.louis.lavalle.grpc.payment";
+option java_outer_classname = "PaymentProto";
+option java_multiple_files = true;
+
+service PaymentService {
+
+  rpc Charge (ChargeRequest) returns (ChargeResponse);
+}
+
+message ChargeRequest {
+  string email = 1;
+  double amount = 2;
+}
+
+message ChargeResponse {
+  bool success = 1;
+}
